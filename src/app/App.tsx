@@ -25,6 +25,7 @@ import {
   SelectionAskAi,
   useChatStore,
 } from "@/modules/ai";
+import { getModel } from "@/modules/ai/config";
 import { AiComposerProvider } from "@/modules/ai/lib/composer";
 import { redactSensitive } from "@/modules/ai/lib/redact";
 import { useAgentsStore } from "@/modules/ai/store/agentsStore";
@@ -217,6 +218,7 @@ export default function App() {
   const panelOpen = useChatStore((s) => s.panelOpen);
   const apiKeys = useChatStore((s) => s.apiKeys);
   const setApiKeys = useChatStore((s) => s.setApiKeys);
+  const selectedModelId = useChatStore((s) => s.selectedModelId);
   const setSelectedModelId = useChatStore((s) => s.setSelectedModelId);
   const setLive = useChatStore((s) => s.setLive);
   const respondToApproval = useChatStore((s) => s.respondToApproval);
@@ -232,7 +234,8 @@ export default function App() {
     (lmstudioBaseURL.trim().length > 0 && lmstudioModelId.trim().length > 0) ||
     (openaiCompatibleBaseURL.trim().length > 0 &&
       openaiCompatibleModelId.trim().length > 0);
-  const hasComposer = hasAnyKey(apiKeys) || hasLocalModel;
+  const hasCodexModel = getModel(selectedModelId).provider === "codex";
+  const hasComposer = hasAnyKey(apiKeys) || hasLocalModel || hasCodexModel;
 
   const [keysLoaded, setKeysLoaded] = useState(false);
   useEffect(() => {

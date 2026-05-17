@@ -1,0 +1,15 @@
+{
+  "signals": [
+    {
+      "id": "codex-subscription-terax",
+      "status": "promoted",
+      "count": 3,
+      "summary": "Terax Codex/ChatGPT subscription work now has a project note covering compatibility, upstream PR #125, fork branch application, and validation evidence.",
+      "refs": [
+        "docs/agent/notes/2026-05-16-codex-subscription-compat.md",
+        "https://github.com/crynta/terax-ai/pull/125",
+        "https://github.com/fabiorizzomatos/terax-ai/tree/fabio/codex-support-pr125"
+      ]
+    }
+  ]
+}
